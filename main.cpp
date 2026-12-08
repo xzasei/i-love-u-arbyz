@@ -31,6 +31,8 @@ int main()
 	delete[] passArr;
 	delete[] statusArr;
 	delete[] userIdArr;
+	delete[] SalesArr;
+	delete[] fineArr;
 
 	if (isStorageCreated)
 	{

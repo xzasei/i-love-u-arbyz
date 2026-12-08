@@ -715,8 +715,4 @@ void DeleteProduct()
 	}
 }
 
-void ChangeStorageLimit()
-{
-
-}
 
