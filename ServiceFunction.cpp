@@ -39,3 +39,16 @@ bool IsNotname(const std::wstring& str, std::wstring* nameArr, size_t ArrSize)
 	}
 	return true;
 }
+
+
+int isNotname(const int& id, size_t* idarr, size_t arrsize)
+{
+	for (size_t i = 0; i < arrsize; i++)
+	{
+		if (idarr[i] == id)
+		{
+			return i;
+		}
+	}
+	return -1;
+}

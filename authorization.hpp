@@ -5,6 +5,7 @@
 #include "account.hpp"
 #include "storage.hpp"
 #include "Supplier.hpp"
+#include "Sellings.hpp"
 
 void Start();
 bool Login();

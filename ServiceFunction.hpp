@@ -10,7 +10,7 @@
 void Getline(std::wstring& str, wchar_t ch = L'\n');
 bool Isnumber(const std::wstring& str);
 bool IsNotname(const std::wstring& str, std::wstring* nameArr, size_t ArrSize);
-
+int isNotname(const int& id, size_t* idarr, size_t arrsize);
 
 template <class ArrType>
 void FillArray(ArrType* dynamicArr, ArrType* staticArr, size_t commonSize)

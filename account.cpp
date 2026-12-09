@@ -57,7 +57,7 @@ void ChangeAccount()
 		}
 		else if (choose == L"3")
 		{
-			
+			ChangeStatus();
 		}
 		else if (choose == L"4")
 		{
@@ -65,11 +65,11 @@ void ChangeAccount()
 		}
 		else if (choose == L"5")
 		{
-
+			// to do
 		}
 		else if (choose == L"6")
 		{
-
+			deleteAccount();
 		}
 		else if (choose == L"0")
 		{
@@ -84,9 +84,10 @@ void ChangeAccount()
 	}
 
 }
+
 void CreateNewAccount()
 {
-	std::wstring chooselogin, choosePass, chooseStatis, choose;
+	std::wstring chooselogin, choosePass, chooseStatus, choose;
 	while (true)
 	{
 		while (true)
@@ -130,7 +131,7 @@ void CreateNewAccount()
 			Getline(choose);
 			if (choose == L"1")
 			{
-				chooseStatis = L"User";
+				chooseStatus = L"User";
 			}
 			else if (choose == L"2")
 			{
@@ -138,7 +139,7 @@ void CreateNewAccount()
 				Getline(choose);
 				if (choose == passArr[0])
 				{
-					chooseStatis = L"admin";
+					chooseStatus = L"admin";
 					break;
 				}
 			}
@@ -168,7 +169,7 @@ void CreateNewAccount()
 				userIdArr[usersize - 1] = usersize - 1;
 				loginArr[usersize - 1] = chooselogin;
 				passArr[usersize - 1] = choosePass;
-				statusArr[usersize - 1] = chooseStatis;
+				statusArr[usersize - 1] = chooseStatus;
 				SalesArr[usersize - 1] = 0.0;
 				fineArr[usersize - 1] = 0.0;
 			}
@@ -181,6 +182,7 @@ void CreateNewAccount()
 		}
 	}
 }
+
 void ShowUser(int mode)
 {
 	if (mode == 0)
@@ -275,7 +277,7 @@ void ChangePass()
 				Getline(choose);
 				if (choose == L"1")
 				{
-					std::wcout << L"Успешно изменение пароля";
+					std::wcout << L"Успешно изменение пароля\n";
 					passArr[id] = newPass;
 					Sleep(1500);
 					break;
@@ -294,6 +296,156 @@ void ChangePass()
 		}
 	}
 }
+
+void ChangeStatus()
+{
+	std::wstring chooseId, choose, chooseStatus;
+	int id = 0;
+
+	while (true)
+	{
+		if (currentStatus != L"Superadmin")
+		{
+			std::wcout << L"У вас недостаточно полномочий\n\n";
+			Sleep(1500);
+			return;
+		}
+		ShowUser(1);
+		{
+			std::wcout << L"Введите ID или \"exit\" для выхода \nВвод: ";
+			Getline(chooseId);
+			if (chooseId == L"exit" || chooseId == L"Exit")
+			{
+				std::wcout << L"Завершение операции изменение цен\n\n";
+				Sleep(1500);
+				return;
+			}
+			else if (Isnumber(chooseId))
+			{
+				id = std::stoi(chooseId);
+				if (id < 1 || id > usersize - 1)
+				{
+					Err();
+				}
+				else
+				{
+					system("cls");
+					std::wcout << L"Введите роль ноовго сотрудника или \"exit' для выхода \n";
+					std::wcout << L"1 - сотрудник\n";
+					std::wcout << L"2 - Админ\n";
+					Getline(choose);
+					if (choose == L"1")
+					{
+						chooseStatus = L"User";
+					}
+					else if (choose == L"2")
+					{
+						std::wcout << L"Отмена изменение роли";
+						Getline(choose);
+						if (choose == passArr[0])
+						{
+							chooseStatus = L"admin";
+							break;
+						}
+					}
+					else
+					{
+						Err();
+					}
+				}
+			}
+		}
+	}
+}
+
+void deleteAccount()
+{
+	std::wstring chooseId, choose, pass, verifypass;
+	int id = 0;
+	while (true)
+	{
+		ShowUser(1);
+		system("cls");
+		std::wcout << L"Введите логин админа или \"exit\" для выхода\n";
+		Getline(chooseId);
+		if (chooseId == L"exit" || chooseId == L"Exit")
+		{
+			std::wcout << L"Отмена\n\n";
+			Sleep(1500);
+			return;
+		}
+		if (Isnumber(chooseId))
+		{
+			id = std::stoi(chooseId);
+			if (id < 1 || id > usersize - 1)
+			{
+				Err();
+			}
+			else if (currentStatus != L"admin" && statusArr[id] == L"admin")
+			{
+				std::wcout << L"Вы не можете удалить другого админа\n";
+				Sleep(1500);
+			}
+			else // z
+			{
+				std::wcout << L"Удалить пользователя\n" << loginArr[id] << L"\n";
+				std::wcout << L"Введите свой пароль или \"exit\" для выхода \nВвод: ";
+				Getline(pass);
+				if (pass == L"exit" || pass == L"Exit")
+				{
+					std::wcout << L"Отмена удаления аккаунта\n\n";
+					Sleep(1500);
+					break;
+				}
+				std::wcout << L"Потвердите свой пароль: ";
+				Getline(verifypass);
+
+
+						if (pass == passArr[currentId] && pass == verifypass)
+						{
+							std::wcout << L"Удаление пользователя";
+							for (size_t i = 0; i < 5; i++)
+							{
+								Sleep(600);
+								std::wcout << L".";
+							}
+							Sleep(500);
+
+							ArrDeleteByIndex(userIdArr, usersize, id);
+							ArrDeleteByIndex(loginArr, usersize, id);
+							ArrDeleteByIndex(passArr, usersize, id);
+							ArrDeleteByIndex(statusArr, usersize, id);
+							ArrDeleteByIndex(SalesArr, usersize, id);
+							ArrDeleteByIndex(fineArr, usersize, id);
+							usersize--;
+
+							for (size_t i = id; i < usersize; i++)
+							{
+								userIdArr[i] = i;
+							}
+							if (currentId > id)
+							{
+								currentId - 1;
+							}
+								std::wcout << L"Аккаунт успешно удалён\n\n";
+								Sleep(1500);
+								return;
+								if (usersize <= 1)
+								{
+									return;
+								}
+								break;
+						}
+						else
+						{
+							Err();
+						}
+					}
+			}
+		
+		}
+	}
+
 
 void CreateSet()
 {
@@ -320,8 +472,8 @@ bool Checklogin(const std::wstring& login)
 {
 	if (login.size() < minLogin || login.size() > maxLogin)
 	{
-		std::wcout << L"Ошибка длина логина допустима от" << minLogin << L" до " << maxLogin
-			<< L"Символов";
+		std::wcout << L"Ошибка длина логина допустима от " << minLogin << L" до " << maxLogin
+			<< L" Символов\n";
 		Sleep(1600);
 		return false;
 	}
@@ -348,7 +500,7 @@ bool Checklogin(const std::wstring& login)
 			Sleep(1500);
 			return false;
 		}
-		if (std::iswdigit(login[i]) && count < 4)
+		if (!std::iswdigit(login[i]) && count < 4)
 		{
 			count++;
 		}
@@ -385,7 +537,7 @@ bool CheckPass(const std::wstring& pass)
 		if (passSymbols.count(pass[i]))
 		{
 			std::wcout << L"Недопустимые символы в логине\n";
-			std::wcout << L"Допускаются: A-Z a-z 0-9 спец символы";
+			std::wcout << L"Допускаются: A-Z a-z 0-9 спец символы\n";
 			Sleep(1500);
 			return false;
 		}
@@ -420,4 +572,3 @@ bool CheckPass(const std::wstring& pass)
 		return true;
 	}
 }
-
